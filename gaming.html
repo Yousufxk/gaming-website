@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Gaming | Facts & Guides</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Premium Dark Theme -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#0a0a0c', // Deepest background
+                            800: '#121217', // Secondary background
+                            700: '#1c1c24', // Card background
+                            600: '#2d2d3a', // Borders
+                        },
+                        brand: {
+                            cyan: '#00f0ff',
+                            purple: '#7000ff',
+                            pink: '#ff0055',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Orbitron', 'sans-serif'],
+                        tech: ['Rajdhani', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "radial-gradient(circle at center, rgba(112, 0, 255, 0.15) 0%, rgba(10, 10, 12, 0) 70%)",
+                        'card-gradient': "linear-gradient(145deg, rgba(28, 28, 36, 1) 0%, rgba(18, 18, 23, 1) 100%)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0c; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d2d3a; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00f0ff; 
+        }
+
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Hidden Utility */
+        .hidden-section {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-gray-200 font-body antialiased selection:bg-brand-cyan selection:text-dark-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('home')">
+                    <span class="font-display font-bold text-2xl tracking-wider text-white">
+                        NEXUS<span class="text-brand-cyan">.GG</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 font-tech text-lg font-medium tracking-wide">
+                        <a href="#" onclick="navigateTo('home')" class="hover:text-brand-cyan transition-colors text-white">Home</a>
+                        <a href="#" onclick="navigateTo('facts')" class="hover:text-brand-cyan transition-colors text-gray-400">Facts</a>
+                        <a href="#" onclick="navigateTo('guides')" class="hover:text-brand-cyan transition-colors text-gray-400">Guides</a>
+                        <a href="#" onclick="navigateTo('media')" class="hover:text-brand-cyan transition-colors text-gray-400">Media</a>
+                        <a href="#" onclick="navigateTo('about')" class="hover:text-brand-cyan transition-colors text-gray-400">About</a>
+                        <a href="#" onclick="navigateTo('contact')" class="hover:text-brand-cyan transition-colors text-gray-400">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Right Side: Clock & Login -->
+                <div class="hidden md:flex items-center gap-6">
+                    <!-- Clock -->
+                    <div class="flex items-center gap-2 text-brand-purple bg-dark-800 px-3 py-1 rounded-full border border-dark-600">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span id="digital-clock" class="font-mono text-sm font-bold">00:00:00</span>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button onclick="toggleLogin()" class="bg-gradient-to-r from-brand-purple to-brand-pink text-white px-6 py-2 rounded-lg font-tech font-bold hover:shadow-[0_0_15px_rgba(112,0,255,0.5)] transition-all transform hover:scale-105">
+                        LOGIN
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" onclick="toggleMenu()" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden hidden bg-dark-800 border-b border-dark-600 absolute w-full left-0 top-20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 font-tech text-lg">
+                <a href="#" onclick="navigateTo('home')" class="block px-3 py-2 rounded-md text-white hover:bg-dark-700">Home</a>
+                <a href="#" onclick="navigateTo('facts')" class="block px-3 py-2 rounded-md text-gray-300 hover:text-white hover:bg-dark-700">Game Facts</a>
+                <a href="#" onclick="navigateTo('guides')" class="block px-3 py-2 rounded-md text-gray-300 hover:text-white hover:bg-dark-700">Guides</a>
+                <a href="#" onclick="navigateTo('media')" class="block px-3 py-2 rounded-md text-gray-300 hover:text-white hover:bg-dark-700">Media</a>
+                <a href="#" onclick="navigateTo('about')" class="block px-3 py-2 rounded-md text-gray-300 hover:text-white hover:bg-dark-700">About Us</a>
+                <a href="#" onclick="navigateTo('contact')" class="block px-3 py-2 rounded-md text-gray-300 hover:text-white hover:bg-dark-700">Contact</a>
+                <div class="pt-4 pb-2 border-t border-dark-600">
+                    <div class="flex items-center justify-between px-3">
+                        <span id="mobile-clock" class="font-mono text-brand-cyan">00:00:00</span>
+                        <button onclick="toggleLogin()" class="text-brand-pink font-bold">Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-20 min-h-screen relative">
+        <!-- Background decorative elements -->
+        <div class="fixed top-0 left-0 w-full h-full bg-hero-pattern pointer-events-none -z-10"></div>
+        <div class="fixed top-20 right-0 w-96 h-96 bg-brand-cyan opacity-5 blur-[150px] rounded-full pointer-events-none -z-10"></div>
+        <div class="fixed bottom-0 left-0 w-96 h-96 bg-brand-pink opacity-5 blur-[150px] rounded-full pointer-events-none -z-10"></div>
+
+        <!-- SECTIONS -->
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="active-section container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-[85vh] text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-dark-700 border border-brand-cyan/30 text-brand-cyan text-sm font-tech tracking-widest mb-6 fade-in" style="animation-delay: 0.1s;">WELCOME TO THE NEXUS</span>
+            
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black text-white mb-6 leading-tight fade-in" style="animation-delay: 0.2s;">
+                UNLOCK THE <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-purple glow-text">UNKNOWN</span>
+            </h1>
+            
+            <p class="max-w-2xl text-gray-400 text-lg md:text-xl mb-10 fade-in font-light" style="animation-delay: 0.3s;">
+                Your ultimate destination for obscure gaming facts, elite guides, and the culture behind the console. Level up your knowledge today.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 fade-in" style="animation-delay: 0.4s;">
+                <button onclick="navigateTo('facts')" class="px-8 py-4 bg-white text-dark-900 font-bold rounded hover:bg-brand-cyan transition-colors font-tech tracking-wide">
+                    EXPLORE FACTS
+                </button>
+                <button onclick="navigateTo('media')" class="px-8 py-4 border border-dark-600 bg-dark-800 text-white rounded hover:border-brand-purple transition-colors font-tech tracking-wide">
+                    WATCH MEDIA
+                </button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-4xl border-t border-dark-700 pt-8 fade-in" style="animation-delay: 0.6s;">
+                <div>
+                    <h3 class="font-display text-3xl font-bold text-white">500+</h3>
+                    <p class="text-gray-500 text-sm font-tech uppercase">Facts Database</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-3xl font-bold text-white">24/7</h3>
+                    <p class="text-gray-500 text-sm font-tech uppercase">Live Updates</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-3xl font-bold text-white">10k</h3>
+                    <p class="text-gray-500 text-sm font-tech uppercase">Gamers Joined</p>
+                </div>
+                <div>
+                    <h3 class="font-display text-3xl font-bold text-white">50+</h3>
+                    <p class="text-gray-500 text-sm font-tech uppercase">Guides</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GAME FACTS PAGE -->
+        <section id="facts" class="hidden-section container mx-auto px-4 py-12">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-4xl text-white mb-4">DID YOU <span class="text-brand-cyan">KNOW?</span></h2>
+                <p class="text-gray-400">Mind-blowing truths from the history of video games.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Fact Card 1 -->
+                <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-purple transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-purple group-hover:text-white transition-colors">
+                        <i data-lucide="gamepad-2"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">Mario was a Carpenter</h3>
+                    <p class="text-gray-400 leading-relaxed">Before he was a plumber, Mario was a carpenter in the original "Donkey Kong" arcade game and was simply known as "Jumpman".</p>
+                </div>
+
+                <!-- Fact Card 2 -->
+                <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-cyan transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-cyan group-hover:text-white transition-colors">
+                        <i data-lucide="ghost"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">Pac-Man's Pizza Origin</h3>
+                    <p class="text-gray-400 leading-relaxed">Toru Iwatani was inspired to create Pac-Man while eating a pizza. He removed one slice and noticed the shape resembled a mouth.</p>
+                </div>
+
+                <!-- Fact Card 3 -->
+                <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-pink transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-pink group-hover:text-white transition-colors">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">Sony & Nintendo</h3>
+                    <p class="text-gray-400 leading-relaxed">The PlayStation was originally designed as a CD-ROM add-on for the Super Nintendo (SNES) before the partnership fell apart.</p>
+                </div>
+                 <!-- Fact Card 4 -->
+                 <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-purple transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-purple group-hover:text-white transition-colors">
+                        <i data-lucide="languages"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">Simlish</h3>
+                    <p class="text-gray-400 leading-relaxed">The language in The Sims, "Simlish", is a combination of Ukrainian, French, Latin, Finnish, English, Fijian, and Tagalog.</p>
+                </div>
+
+                <!-- Fact Card 5 -->
+                <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-cyan transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-cyan group-hover:text-white transition-colors">
+                        <i data-lucide="sword"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">The Longest Game</h3>
+                    <p class="text-gray-400 leading-relaxed">It would take approximately 9.6 trillion years to fully explore every planet in No Man's Sky if you spent just one second on each.</p>
+                </div>
+
+                <!-- Fact Card 6 -->
+                <div class="bg-card-gradient border border-dark-600 p-8 rounded-2xl hover:border-brand-pink transition-all hover:-translate-y-2 group">
+                    <div class="w-12 h-12 bg-dark-900 rounded-lg flex items-center justify-center mb-6 text-brand-pink group-hover:text-white transition-colors">
+                        <i data-lucide="coins"></i>
+                    </div>
+                    <h3 class="font-tech text-2xl font-bold text-white mb-3">Expensive Mistake</h3>
+                    <p class="text-gray-400 leading-relaxed">A factory sealed copy of Super Mario 64 sold for $1.56 million at auction, making it one of the most expensive games ever sold.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GUIDES PAGE -->
+        <section id="guides" class="hidden-section container mx-auto px-4 py-12">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Sidebar -->
+                <div class="lg:w-1/4">
+                    <h2 class="font-display text-2xl text-white mb-6">TOP CATEGORIES</h2>
+                    <div class="space-y-4 font-tech text-lg">
+                        <button class="w-full text-left px-4 py-3 bg-dark-800 rounded border-l-4 border-brand-cyan text-white">FPS Strategy</button>
+                        <button class="w-full text-left px-4 py-3 bg-dark-800 rounded border-l-4 border-transparent hover:border-brand-purple text-gray-400 hover:text-white transition">RPG Walkthroughs</button>
+                        <button class="w-full text-left px-4 py-3 bg-dark-800 rounded border-l-4 border-transparent hover:border-brand-pink text-gray-400 hover:text-white transition">MOBA Builds</button>
+                        <button class="w-full text-left px-4 py-3 bg-dark-800 rounded border-l-4 border-transparent hover:border-white text-gray-400 hover:text-white transition">Hardware Setup</button>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="lg:w-3/4">
+                    <h2 class="font-display text-3xl text-white mb-8">LATEST <span class="text-brand-purple">GUIDES</span></h2>
+                    
+                    <div class="space-y-6">
+                        <!-- Guide Item -->
+                        <div class="flex flex-col md:flex-row gap-6 bg-dark-800 p-6 rounded-xl border border-dark-700 hover:border-brand-cyan transition-colors">
+                            <div class="w-full md:w-48 h-32 bg-dark-900 rounded-lg flex items-center justify-center text-dark-600">
+                                <i data-lucide="crosshair" class="w-12 h-12"></i>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 mb-2">
+                                    <span class="text-xs font-bold font-tech bg-brand-cyan text-dark-900 px-2 py-1 rounded">FPS</span>
+                                    <span class="text-xs font-bold font-tech bg-dark-600 text-gray-300 px-2 py-1 rounded">5 MIN READ</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Aim Training 101: Improve Accuracy Instantly</h3>
+                                <p class="text-gray-400 text-sm mb-4">Master the art of flick shots and tracking with these simple daily routines tailored for competitive play.</p>
+                                <button class="text-brand-cyan font-bold hover:underline">Read Guide &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- Guide Item -->
+                        <div class="flex flex-col md:flex-row gap-6 bg-dark-800 p-6 rounded-xl border border-dark-700 hover:border-brand-purple transition-colors">
+                            <div class="w-full md:w-48 h-32 bg-dark-900 rounded-lg flex items-center justify-center text-dark-600">
+                                <i data-lucide="monitor" class="w-12 h-12"></i>
+                            </div>
+                            <div>
+                                <div class="flex gap-3 mb-2">
+                                    <span class="text-xs font-bold font-tech bg-brand-purple text-white px-2 py-1 rounded">TECH</span>
+                                    <span class="text-xs font-bold font-tech bg-dark-600 text-gray-300 px-2 py-1 rounded">10 MIN READ</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Optimizing Windows for Maximum FPS</h3>
+                                <p class="text-gray-400 text-sm mb-4">Deep dive into registry tweaks, driver settings, and background processes to squeeze every frame out of your GPU.</p>
+                                <button class="text-brand-purple font-bold hover:underline">Read Guide &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MEDIA PAGE -->
+        <section id="media" class="hidden-section container mx-auto px-4 py-12">
+            <h2 class="font-display text-4xl text-center text-white mb-12">MEDIA <span class="text-brand-pink">GALLERY</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[200px]">
+                <!-- Item 1 -->
+                <div class="relative group overflow-hidden rounded-xl border border-dark-600 row-span-2 bg-dark-800">
+                    <div class="absolute inset-0 flex items-center justify-center bg-dark-900 text-gray-700">
+                        <span class="font-display text-4xl font-bold opacity-20">CYBER</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                    <div class="absolute bottom-4 left-4">
+                        <span class="text-brand-cyan text-xs font-bold">SCREENSHOT</span>
+                        <h3 class="text-white font-bold text-lg">Cyberpunk Cityscapes</h3>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative group overflow-hidden rounded-xl border border-dark-600 bg-dark-800">
+                     <div class="absolute inset-0 flex items-center justify-center bg-dark-900 text-gray-700">
+                        <i data-lucide="play-circle" class="w-12 h-12 opacity-50"></i>
+                    </div>
+                     <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all cursor-pointer"></div>
+                     <div class="absolute bottom-4 left-4">
+                        <span class="text-brand-pink text-xs font-bold">VIDEO</span>
+                        <h3 class="text-white font-bold text-lg">E3 2025 Highlights</h3>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative group overflow-hidden rounded-xl border border-dark-600 bg-dark-800">
+                    <div class="absolute inset-0 flex items-center justify-center bg-dark-900 text-gray-700">
+                        <i data-lucide="image" class="w-12 h-12 opacity-50"></i>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <span class="text-brand-purple text-xs font-bold">ARTWORK</span>
+                        <h3 class="text-white font-bold text-lg">Character Concept</h3>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="relative group overflow-hidden rounded-xl border border-dark-600 col-span-1 md:col-span-2 bg-dark-800">
+                     <div class="absolute inset-0 flex items-center justify-center bg-dark-900 text-gray-700">
+                        <span class="font-display text-4xl font-bold opacity-20">RETRO</span>
+                    </div>
+                    <div class="absolute bottom-4 left-4">
+                        <span class="text-brand-cyan text-xs font-bold">COLLECTION</span>
+                        <h3 class="text-white font-bold text-lg">Retro Consoles Timeline</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ABOUT US PAGE -->
+        <section id="about" class="hidden-section container mx-auto px-4 py-16 text-center">
+            <div class="max-w-3xl mx-auto">
+                <div class="w-20 h-20 bg-brand-cyan rounded-full flex items-center justify-center mx-auto mb-8 shadow-[0_0_20px_rgba(0,240,255,0.5)]">
+                    <i data-lucide="users" class="w-10 h-10 text-dark-900"></i>
+                </div>
+                
+                <h2 class="font-display text-4xl text-white mb-6">WE ARE <span class="text-brand-cyan">NEXUS</span></h2>
+                
+                <p class="text-gray-300 text-lg leading-relaxed mb-10">
+                    Founded in 2024 by a group of passionate gamers, Nexus.gg aims to be the internet's most comprehensive repository for gaming history, factual trivia, and competitive guides. We believe that every pixel tells a story, and every frame counts.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="p-6 bg-dark-800 rounded-xl border border-dark-700">
+                        <h4 class="text-brand-purple font-bold text-xl mb-2 font-tech">Mission</h4>
+                        <p class="text-sm text-gray-400">To preserve gaming history and empower players.</p>
+                    </div>
+                    <div class="p-6 bg-dark-800 rounded-xl border border-dark-700">
+                        <h4 class="text-brand-pink font-bold text-xl mb-2 font-tech">Vision</h4>
+                        <p class="text-sm text-gray-400">A global community connected by the love of play.</p>
+                    </div>
+                    <div class="p-6 bg-dark-800 rounded-xl border border-dark-700">
+                        <h4 class="text-brand-cyan font-bold text-xl mb-2 font-tech">Values</h4>
+                        <p class="text-sm text-gray-400">Authenticity, Precision, and Passion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT PAGE -->
+        <section id="contact" class="hidden-section container mx-auto px-4 py-16">
+            <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 bg-dark-800 rounded-2xl overflow-hidden shadow-2xl border border-dark-600">
+                <!-- Contact Info -->
+                <div class="p-10 bg-dark-700 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-brand-purple rounded-full blur-[80px] opacity-20"></div>
+                    
+                    <h2 class="font-display text-3xl text-white mb-6">GET IN TOUCH</h2>
+                    <p class="text-gray-400 mb-8">Have a game fact we missed? Want to partner with us? Drop a signal.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 text-gray-300">
+                            <div class="w-10 h-10 rounded-lg bg-dark-600 flex items-center justify-center text-brand-cyan">
+                                <i data-lucide="map-pin"></i>
+                            </div>
+                            <span>123 Pixel Avenue, Tech District</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-300">
+                            <div class="w-10 h-10 rounded-lg bg-dark-600 flex items-center justify-center text-brand-purple">
+                                <i data-lucide="mail"></i>
+                            </div>
+                            <span>contact@nexus.gg</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-300">
+                            <div class="w-10 h-10 rounded-lg bg-dark-600 flex items-center justify-center text-brand-pink">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <span>+1 (555) 000-GAME</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="text-white font-bold mb-4 font-tech uppercase tracking-wider">Follow Us</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 rounded bg-dark-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-cyan transition-all"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded bg-dark-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-purple transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                            <a href="#" class="w-10 h-10 rounded bg-dark-900 flex items-center justify-center text-gray-400 hover:text-white hover:bg-brand-pink transition-all"><i data-lucide="twitch" class="w-5 h-5"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="p-10">
+                    <form onsubmit="event.preventDefault(); alert('Message sent to the Nexus!');" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-400 text-sm font-bold mb-2 font-tech">PLAYER NAME</label>
+                            <input type="text" class="w-full bg-dark-900 border border-dark-600 text-white rounded p-3 focus:outline-none focus:border-brand-cyan transition-colors" placeholder="Enter your gamertag">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm font-bold mb-2 font-tech">EMAIL ADDRESS</label>
+                            <input type="email" class="w-full bg-dark-900 border border-dark-600 text-white rounded p-3 focus:outline-none focus:border-brand-purple transition-colors" placeholder="user@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-gray-400 text-sm font-bold mb-2 font-tech">MESSAGE</label>
+                            <textarea rows="4" class="w-full bg-dark-900 border border-dark-600 text-white rounded p-3 focus:outline-none focus:border-brand-pink transition-colors" placeholder="Your message here..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-white text-dark-900 font-bold py-3 rounded hover:bg-brand-cyan transition-colors font-tech uppercase tracking-wide">
+                            Send Transmission
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-700 py-10 mt-12">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-display font-bold text-xl text-white">NEXUS<span class="text-brand-cyan">.GG</span></span>
+                <p class="text-gray-500 text-sm mt-2">© 2024 Nexus Gaming Hub. All rights reserved.</p>
+            </div>
+            
+            <div class="flex gap-6 text-sm text-gray-400 font-tech">
+                <a href="#" class="hover:text-brand-cyan">Privacy Policy</a>
+                <a href="#" class="hover:text-brand-cyan">Terms of Service</a>
+                <a href="#" class="hover:text-brand-cyan">Cookie Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleLogin()" class="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-1">
+            <div class="bg-dark-800 rounded-2xl border border-dark-600 shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden">
+                <div class="p-8 relative">
+                    <!-- Close Button -->
+                    <button onclick="toggleLogin()" class="absolute top-4 right-4 text-gray-500 hover:text-white">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+
+                    <div class="text-center mb-8">
+                        <h2 class="font-display text-3xl text-white mb-2">SYSTEM <span class="text-brand-cyan">LOGIN</span></h2>
+                        <p class="text-gray-400 text-sm">Enter your credentials to access the mainframe.</p>
+                    </div>
+
+                    <form onsubmit="event.preventDefault(); toggleLogin(); alert('Logged In!');" class="space-y-4">
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-3 top-3 w-5 h-5 text-gray-500"></i>
+                            <input type="text" class="w-full bg-dark-900 border border-dark-600 text-white rounded-lg py-3 pl-10 focus:outline-none focus:border-brand-cyan placeholder-gray-600" placeholder="Username">
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="lock" class="absolute left-3 top-3 w-5 h-5 text-gray-500"></i>
+                            <input type="password" class="w-full bg-dark-900 border border-dark-600 text-white rounded-lg py-3 pl-10 focus:outline-none focus:border-brand-cyan placeholder-gray-600" placeholder="Password">
+                        </div>
+                        
+                        <div class="flex justify-between items-center text-xs text-gray-400">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="rounded bg-dark-900 border-dark-600 text-brand-cyan">
+                                Remember me
+                            </label>
+                            <a href="#" class="hover:text-white">Forgot Password?</a>
+                        </div>
+
+                        <button class="w-full bg-gradient-to-r from-brand-cyan to-brand-purple text-white font-bold py-3 rounded-lg hover:shadow-[0_0_15px_rgba(0,240,255,0.3)] transition-all font-tech tracking-wider">
+                            AUTHENTICATE
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center text-xs text-gray-500">
+                        Don't have an account? <a href="#" class="text-brand-pink hover:underline">Register Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Clock Logic
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false });
+            
+            // Update desktop clock
+            const desktopClock = document.getElementById('digital-clock');
+            if(desktopClock) desktopClock.innerText = timeString;
+
+            // Update mobile clock
+            const mobileClock = document.getElementById('mobile-clock');
+            if(mobileClock) mobileClock.innerText = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Navigation Logic (SPA Feel)
+        function navigateTo(sectionId) {
+            // Hide all sections
+            const sections = ['home', 'facts', 'guides', 'media', 'about', 'contact'];
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.classList.add('hidden-section');
+                    el.classList.remove('fade-in'); // Reset animation
+                }
+            });
+
+            // Show selected section
+            const activeEl = document.getElementById(sectionId);
+            if(activeEl) {
+                activeEl.classList.remove('hidden-section');
+                // Trigger reflow to restart animation
+                void activeEl.offsetWidth;
+                activeEl.classList.add('fade-in');
+            }
+
+            // Update active state in menu (Visuals only, adding 'text-white' removing 'text-gray-400')
+            // Note: For simplicity in this demo, we rely on hover states, but you could add an 'active' class here.
+            
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(!mobileMenu.classList.contains('hidden')) {
+                toggleMenu();
+            }
+
+            // Scroll to top
+            window.scrollTo(0,0);
+        }
+
+        // Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Login Modal Toggle
+        function toggleLogin() {
+            const modal = document.getElementById('login-modal');
+            modal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
